@@ -4,7 +4,7 @@
       inherit pkgs;
       package = pkgs.nh;
       env = {
-        "NH_FLAKE" = "$HOME/github.com/ndots/myNix";
+        "NH_FLAKE" = "$HOME/ndots/myNix";
       };
     };
   };

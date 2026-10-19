@@ -47,21 +47,13 @@
 
         # wrapped
         self'.packages.neovimFull
-        self'.packages.qalc
         self'.packages.git
-        self'.packages.nix-check-bin
       ];
       env = {
         EDITOR = lib.getExe self'.packages.neovimFull;
       };
     };
 
-    packages.nix-check-bin = pkgs.writeShellApplication {
-      name = "nix-check-bin";
-      text = ''
-        $EDITOR "$(nix build "$1" --no-link --print-out-paths)/bin"
-      '';
-    };
   };
 }
 
