@@ -3,7 +3,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.myStarship = inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
+      packages.myStarship = inputs.wrapper-modules.wrappers.starship.wrap {
         inherit pkgs;
         package = pkgs.starship;
         settings = {
