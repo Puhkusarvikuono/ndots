@@ -9,12 +9,12 @@
         self.nixosModules.base
         self.nixosModules.roseOptions
         self.nixosModules.general
+        self.nixosModules.niri
         self.nixosModules.desktop
-        self.nixosModules.gaming
         self.nixosModules.discord
         self.nixosModules.private
+        self.nixosModules.gaming
         self.nixosModules.study
-        self.nixosModules.niri
       ];
 
       # Display manager
