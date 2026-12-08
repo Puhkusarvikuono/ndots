@@ -2,10 +2,14 @@
   flake.nixosModules.gaming = 
     { pkgs, ... }:
     {
-    programs.steam.enable = true;
-
-    environment.systemPackages = [
-      pkgs.retroarch-free
+    programs = {
+      gamemode.enable = true;
+      gamescope.enable = true;
+      steam.enable = true;
+    };
+      
+    environment.systemPackages = with pkgs; [
+      retroarch-free
     ];
   };
 }
