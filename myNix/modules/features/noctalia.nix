@@ -302,7 +302,7 @@ show_label = false
 font_scale = 0.85000000000000009
 hide_when_empty = true
 labels_only_when_occupied = true
-show_all_outputs = true
+monitors = true
           '';
         };
     };
