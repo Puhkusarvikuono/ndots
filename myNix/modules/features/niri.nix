@@ -107,6 +107,8 @@
 
             # app launcher
             "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
+            "Mod+Shift+Space".spawn-sh = "noctalia msg panel-toggle theblackdon/theme-switcher:wallpapers";
+            "Mod+T".spawn-sh = "noctalia msg panel-toggle theblackdon/theme-switcher:carousel";
             "Mod+S".spawn-sh = "noctalia msg panel-toggle control-center";
             "Mod+Comma".spawn-sh = "noctalia msg settings-toggle";
             
