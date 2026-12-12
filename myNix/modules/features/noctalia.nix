@@ -242,32 +242,6 @@ directory = "/home/${username}/.config/backgrounds"
     [wallpaper.last]
     path = "/home/${username}/.config/backgrounds/rosepine3.jpg"
 
-    [wallpaper.monitors.eDP-1]
-    path = "/home/${username}/.config/backgrounds/rosepine3.jpg"
-
-    [[wallpaper.favorite]]
-    path = "/home/${username}/.config/backgrounds/acrylic.jpg"
-
-    [[wallpaper.favorite]]
-    builtin_palette = "Rosé Pine"
-    palette_source = "builtin"
-    path = "/home/${username}/.config/backgrounds/b-241.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    builtin_palette = "Eldritch"
-    palette_source = "builtin"
-    path = "/home/${username}/.config/backgrounds/b-754.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    builtin_palette = "Rosé Pine"
-    palette_source = "builtin"
-    path = "/home/${username}/.config/backgrounds/b-776.jpg"
-    theme_mode = "dark"
-
-    [[wallpaper.favorite]]
-    path = "/home/${username}/.config/backgrounds/rosepine.jpg"
 
 [widget.brightness]
 enabled = false
