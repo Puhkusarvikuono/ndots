@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{self, inputs, ... }:
 {
   flake.nixosModules.niri =
     { pkgs, lib, ... }:
@@ -98,20 +98,22 @@
             "Mod+C".center-column = { };
             "Mod+Shift+K".show-hotkey-overlay = { };
 
-            # Noctalia
-
             # Lock
 
             "Mod+Shift+Return".spawn-sh = "noctalia msg session lock";
             
 
-            # app launcher
+            # Noctalia
+
             "Mod+Space".spawn-sh = "noctalia msg panel-toggle launcher";
             "Mod+Shift+Space".spawn-sh = "noctalia msg panel-toggle theblackdon/theme-switcher:wallpapers";
             "Mod+T".spawn-sh = "noctalia msg panel-toggle theblackdon/theme-switcher:carousel";
             "Mod+S".spawn-sh = "noctalia msg panel-toggle control-center";
             "Mod+Comma".spawn-sh = "noctalia msg settings-toggle";
+            "Mod+P".spawn-sh = "noctalia msg screenshot-region";
+            "Mod+Shift+P".spawn-sh = "noctalia msg screenshot-fullscreen";
             
+            # programs
             "Mod+O".spawn-sh = "obsidian";
             "Mod+B".spawn-sh = "${lib.getExe pkgs.brave}";
             "Mod+E".spawn-sh = "${lib.getExe pkgs.nautilus}";
