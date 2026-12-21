@@ -45,7 +45,8 @@
       "wallpaperIndex": 0,
       "wallpaperScheme": "m3-content",
       "wallpapers": [
-        "/home/${username}/.config/backgrounds/nord2.jpg"
+        "/home/${username}/.config/backgrounds/nord2.jpg",
+        "/home/${username}/.config/backgrounds/nord3.png"
       ]
     },
     {
