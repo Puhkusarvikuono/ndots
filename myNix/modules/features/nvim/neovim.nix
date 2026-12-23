@@ -4,7 +4,7 @@
   ...
 }:
 {
-  flake.modules.neovim.main =
+  flake.wrappers.neovim =
     {
       config,
       wlib,
@@ -162,21 +162,6 @@
             ))
             builtins.listToAttrs
           ];
-      };
-    };
-
-  perSystem =
-    {
-      pkgs,
-      self',
-      ...
-    }:
-    {
-      packages.neovimFull = inputs.wrapper-modules.wrappers.neovim.wrap {
-        inherit pkgs;
-        imports = [
-          self.modules.neovim.main
-        ];
       };
     };
 }

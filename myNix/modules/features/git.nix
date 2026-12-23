@@ -1,15 +1,20 @@
-{inputs, ...}: {
-  perSystem = {pkgs, ...}: {
-    packages.git = inputs.wrappers.lib.wrapPackage {
-      inherit pkgs;
+{self, ...}: {
+  flake.wrappers.git = {
+    wlib,
+    pkgs,
+    ...
+  }: {
+      imports = [wlib.wrapperModules.git];
       package = pkgs.git;
-      env = rec {
-        GIT_AUTHOR_NAME = "Puhkusarvikuono";
-        GIT_AUTHOR_EMAIL = "puhkusarvikuono@proton.me";
-        GIT_COMMITTER_NAME = GIT_AUTHOR_NAME;
-        GIT_COMMITTER_EMAIL = GIT_AUTHOR_EMAIL;
+      settings = {
+        user = {
+          name = "puhkusarvikuono";
+          email = "puhkusarvikuono@proton.me";
+        };
+        credential.helper = [
+          "!gh auth git-credential"
+        ];
       };
     };
-  };
 }
 

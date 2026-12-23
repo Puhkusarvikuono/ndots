@@ -9,7 +9,6 @@
         self.nixosModules.base
         self.nixosModules.roseOptions
         self.nixosModules.general
-        self.nixosModules.niri
         self.nixosModules.desktop
         self.nixosModules.discord
         self.nixosModules.private

@@ -1,12 +1,14 @@
 { self, inputs, ... }:
 {
   flake.nixosModules.desktop =
-    { pkgs, lib, ... }:
-    {
+    { pkgs, lib, ... }: let
+    selfpkgs = self.packages."${pkgs.stdenv.hostPlatform.system}";
+    in {
       imports = [
         self.nixosModules.firefox
         self.nixosModules.chromium
         self.nixosModules.noctalia
+        inputs.umbriel.nixosModules.default
       ];
 
       fonts.packages = with pkgs; [
@@ -22,6 +24,10 @@
         sansSerif = ["Ubuntu Sans"];
         monospace = ["JetBrainsMono Nerd Font"];
       };
+
+      programs.niri.enable = true;
+      programs.umbriel.enable = true;
+      programs.niri.package = selfpkgs.niri;
 
       services.upower.enable = true;
       services.power-profiles-daemon.enable = true;
@@ -54,36 +60,20 @@
       };
 
       console.keyMap = "fi";
-
       
-      environment.systemPackages = with pkgs; [
-        cliphist
-        zip
-        killall
-        fzf
-        htop
-        btop
-        fd
-        vim
-        git
-        wget
-        ripgrep
-        fastfetch
-        yt-dlp
-        imagemagick
-        unzip
-        gh
-        bat
-        nautilus
-        man
-        eza
-        bibata-cursors
-        self.packages.${pkgs.stdenv.hostPlatform.system}.kitty
+      environment.systemPackages = [
+        pkgs.vim
+        pkgs.git
+        pkgs.nautilus
+        pkgs.wl-clipboard
+        pkgs.mpv
+        pkgs.bibata-cursors
+        selfpkgs.kitty
       ];
 
-      programs.fish = {
-        enable = true;
-        package = self.packages.${pkgs.stdenv.hostPlatform.system}.environment;
+      environment.sessionVariables = {
+        XCURSOR_THEME = "Bibata-Modern-Classic";
+        XCURSOR_SIZE = "24";
       };
 
       programs.yazi = {
